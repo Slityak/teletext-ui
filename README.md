@@ -32,6 +32,22 @@ Open <http://localhost:5173>. `ui/src` and `demo/src` are bind-mounted, so edits
 
 Rebuild with `docker compose up -d --build` after changing any `package.json`, `tsconfig` file or `vite.config.ts`. These are baked into the image rather than mounted.
 
+### Static export
+
+The demo pages can be written out as plain HTML and CSS, with no JavaScript. The Vue pages stay the single source: the export renders them on the server and turns the library's cell grid into markup.
+
+```bash
+docker compose exec demo npm run static -- --list            # pages that can be exported
+docker compose exec demo npm run static -- --all             # every page
+docker compose exec demo npm run static -- 791 100 201-217   # chosen pages and ranges
+```
+
+Each page lands in `static/pages/<number>/` as `index.html`, `style.css` and `font.otf`. The stylesheet holds only the rules that page uses, and the font file is the library's bitmap font cut down to the characters on that page. `static/pages/index.html` lists everything exported so far.
+
+Options: `--out <dir>`, `--cols <n>`, `--rows <n>`, `--no-osd`. `--font <file>` writes the complete bitmap font, for hand-written pages such as `static/anon-chat/`.
+
+A static page is a snapshot of the 40 × 25 layout. It keeps links between exported pages, flashing and double-height text, but not the clock, keyboard navigation, hover and focus states, or responsive behaviour.
+
 ### Editor support
 
 Because `node_modules` exists only in the container, an editor running on the host cannot resolve types for `vue` and the other dependencies. Either run the editor inside the container (for example with VS Code Dev Containers) or run `npm install` on the host as well (Node 22).

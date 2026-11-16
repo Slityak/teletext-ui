@@ -9,7 +9,14 @@
   --white: #ffffff;
   --red: #ff0000;
   --surround: #14086e;
-  --line: 22px;
+  /* 20px shows the bitmap font 1:1; use a multiple (40px) to enlarge it without blur */
+  --line: 20px;
+}
+
+/* the teletext bitmap font: npm run static -- --font ../static/anon-chat/font.otf */
+@font-face {
+  font-family: Teletext;
+  src: url('font.otf') format('opentype');
 }
 
 body {
@@ -25,7 +32,7 @@ body {
   width: 40ch;
   background: var(--black);
   color: var(--white);
-  font: bold 23px/var(--line) ui-monospace, Menlo, Consolas, monospace;
+  font: var(--line)/1 Teletext, monospace;
 }
 
 /* decoder overlay: page number above the page */

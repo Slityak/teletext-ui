@@ -5,3 +5,4 @@ dist
 *.tsbuildinfo
 Dockerfile
 docker-compose.yml
+static

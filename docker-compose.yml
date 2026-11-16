@@ -11,6 +11,9 @@ services:
       - ./ui/src:/app/ui/src
       - ./demo/src:/app/demo/src
       - ./demo/index.html:/app/demo/index.html:ro
+      - ./demo/scripts:/app/demo/scripts
+      # Output of the static export (npm run static)
+      - ./static:/app/static
 
   # Production bundle behind nginx: http://localhost:8080
   #   docker compose --profile prod up --build preview
