@@ -1,0 +1,19 @@
+@use './variables' as *;
+
+body {
+  margin: 0;
+  background: $app-surround;
+  color: $app-ink;
+  font-family: $app-font;
+}
+
+.app {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}

@@ -1,0 +1,12 @@
+{
+  "name": "teletext",
+  "private": true,
+  "type": "module",
+  "workspaces": ["ui", "demo"],
+  "scripts": {
+    "dev": "npm run dev -w @teletext/demo",
+    "build": "npm run build -w @teletext/demo",
+    "preview": "npm run preview -w @teletext/demo",
+    "typecheck": "npm run typecheck --workspaces"
+  }
+}

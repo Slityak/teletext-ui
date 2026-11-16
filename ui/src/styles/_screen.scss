@@ -1,0 +1,24 @@
+@use 'sass:map';
+@use './palette' as *;
+@use './variables' as *;
+
+:root {
+  @each $name, $value in $tt-colors {
+    --tt-#{$name}: #{$value};
+  }
+  --tt-surround: #{$tt-surround};
+}
+
+.tt-screen {
+  width: 100%;
+  // override --tt-cell-width to scale the screen
+  max-width: calc(var(--tt-cell-width, #{$tt-cell-width}) * var(--tt-cols, 40));
+  background: map.get($tt-colors, 'black');
+
+  &__canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+}

@@ -1,0 +1,23 @@
+services:
+  # Dev server with hot reload: http://localhost:5173
+  demo:
+    build:
+      context: .
+      target: dev
+    ports:
+      - "5173:5173"
+    volumes:
+      # Sources only. node_modules and build output stay inside the container.
+      - ./ui/src:/app/ui/src
+      - ./demo/src:/app/demo/src
+      - ./demo/index.html:/app/demo/index.html:ro
+
+  # Production bundle behind nginx: http://localhost:8080
+  #   docker compose --profile prod up --build preview
+  preview:
+    profiles: [prod]
+    build:
+      context: .
+      target: prod
+    ports:
+      - "8080:80"
