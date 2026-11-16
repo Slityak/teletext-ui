@@ -36,6 +36,8 @@ Rebuild with `docker compose up -d --build` after changing any `package.json`, `
 
 The demo pages can be written out as plain HTML and CSS, with no JavaScript. The Vue pages stay the single source: the export renders them on the server and turns the library's cell grid into markup.
 
+The export runs inside the dev container, so start it first with `docker compose up -d --build`.
+
 ```bash
 docker compose exec demo npm run static -- --list            # pages that can be exported
 docker compose exec demo npm run static -- --all             # every page
