@@ -1,0 +1,114 @@
+/* Teletext page 791 (anonymous chat) as plain HTML + CSS.
+   One character cell is 1ch wide and one line high; the screen is 40 x 25 cells. */
+
+:root {
+  --black: #000000;
+  --blue: #0000ff;
+  --green: #00ff00;
+  --yellow: #ffff00;
+  --white: #ffffff;
+  --red: #ff0000;
+  --surround: #14086e;
+  --line: 22px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surround);
+}
+
+.screen {
+  width: 40ch;
+  background: var(--black);
+  color: var(--white);
+  font: bold 23px/var(--line) ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* decoder overlay: page number above the page */
+.osd {
+  height: calc(3 * var(--line));
+  padding-right: 4ch;
+  text-align: right;
+  color: var(--red);
+}
+
+.page {
+  height: calc(25 * var(--line));
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  gap: 1ch;
+}
+
+.header {
+  justify-content: space-between;
+  padding: 0 1ch;
+  background: var(--blue);
+}
+
+/* form controls: drop the browser look, keep the cell grid */
+input,
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 1ch;
+  background: var(--white);
+  color: var(--black);
+  outline: none;
+}
+
+.send {
+  width: 8ch;
+  background: var(--yellow);
+  color: var(--black);
+  text-align: center;
+}
+
+.button {
+  padding: 0 1ch;
+  background: var(--blue);
+}
+
+/* newest first; whatever does not fit on the screen is cut off */
+.messages {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+}
+
+.time {
+  width: 5ch;
+  color: var(--green);
+}
+
+.name {
+  color: var(--yellow);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
